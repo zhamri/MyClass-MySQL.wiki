@@ -5,7 +5,7 @@
 CREATE TABLE `stiw2024` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(64) DEFAULT NULL,
-  `image` BLOB,
+  `image` LONGBLOB,
   
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=latin1;
