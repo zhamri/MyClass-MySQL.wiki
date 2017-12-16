@@ -75,4 +75,76 @@ public class WriteImage {
 }
 ```
 
+### Example: ReadImage.java
 
+```java
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class ReadImage {
+
+	public static void main(String[] args) throws Exception {
+
+		Connection myConn = null;
+		Statement myStmt = null;
+		ResultSet myRs = null;
+		InputStream input = null;
+		FileOutputStream output = null;
+
+		try {
+			// 1. Get a connection to database
+			myConn = DriverManager.getConnection("jdbc:mysql://localhost:3306/DB_Name", "userid", "password");
+
+			// 2. Execute statement
+			myStmt = myConn.createStatement();
+			String sql = "select image from stiw2024 where name='Razak'";
+			myRs = myStmt.executeQuery(sql);
+
+			// 3. Set up a handle to the file
+			File theFile = new File("/Users/zhamricheani/Desktop/TomcatDB.png");
+			output = new FileOutputStream(theFile);
+
+			if (myRs.next()) {
+				input = myRs.getBinaryStream("image");
+				byte[] buffer = new byte[1024];
+				while (input.read(buffer) > 0) {
+					output.write(buffer);
+				}
+
+				System.out.println("Saved to file: " + theFile.getAbsolutePath());
+				System.out.println("Completed successfully!");
+			}
+
+		} catch (Exception exc) {
+			exc.printStackTrace();
+		} finally {
+			if (input != null) {
+				input.close();
+			}
+
+			if (output != null) {
+				output.close();
+			}
+
+			close(myConn, myStmt);
+		}
+	}
+
+	private static void close(Connection myConn, Statement myStmt) throws SQLException {
+
+		if (myStmt != null) {
+			myStmt.close();
+		}
+
+		if (myConn != null) {
+			myConn.close();
+		}
+	}
+}
+```
