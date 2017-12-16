@@ -1,0 +1,12 @@
+## BLOB = Binary Large Object
+
+### Step 1: 
+```sql
+CREATE TABLE `stiw2024` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(64) DEFAULT NULL,
+  `image` BLOB,
+  
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=latin1;
+```
