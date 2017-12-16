@@ -15,8 +15,9 @@ CREATE TABLE `stiw2024` (
 INSERT INTO `stiw2024` (`id`,`name`) VALUES (1,'Rahman');
 INSERT INTO `stiw2024` (`id`,`name`) VALUES (2,'Razak');
 ```
-
-### Example: WriteImage.java
+---
+### Example of writing and reading image in MySQL
+#### WriteImage.java
 ```java
 import java.io.File;
 import java.io.FileInputStream;
@@ -75,7 +76,7 @@ public class WriteImage {
 }
 ```
 
-### Example: ReadImage.java
+#### ReadImage.java
 
 ```java
 import java.io.File;
