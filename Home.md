@@ -1,6 +1,6 @@
 ## Login MySQL
 ```
-mysql -u root
+mysql -u root -p
 ```
 
 ## Useful Command
