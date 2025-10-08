@@ -2,7 +2,7 @@
 
 ## ✅ Option 1: Using MySQL Command Line
 ```sql
-mysql -u root -p cmsdb < cms.sql
+mysql -u root -p cmsdb < /Users/zhamri/desktop/cms.sql
 ```
 
 cmsdb → your target database name
