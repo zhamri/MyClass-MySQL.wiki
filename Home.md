@@ -1,6 +1,7 @@
 ## Login MySQL
 ```
 mysql -u root -p
+Enter password: root_password
 ```
 
 ## Useful Command
