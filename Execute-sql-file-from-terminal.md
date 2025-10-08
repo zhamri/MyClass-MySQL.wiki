@@ -29,4 +29,4 @@ USE cmsdb;
 SOURCE /path/to/cms.sql;
 ```
 
-💡 Tip: You can check your current path using \! pwd (in Unix/macOS).
+💡 Tip: You can check your current path using `\! pwd` (in Unix/macOS).
