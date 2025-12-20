@@ -11,6 +11,7 @@ brew list --versions
 brew list --versions mysql
 brew info mysql
 brew search mysql
+brew install mysql
 
 brew services start mysql
 brew services stop mysql
